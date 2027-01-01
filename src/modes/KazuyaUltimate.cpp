@@ -1,21 +1,21 @@
-/* Ultimate profile by Taker */
-#include "modes/Ultimate.hpp"
+/* Kazuya Ultimate profile based on Taker's Ultimate profile */
+#include "modes/KazuyaUltimate.hpp"
 
 #define ANALOG_STICK_MIN 28
 #define ANALOG_STICK_NEUTRAL 128
 #define ANALOG_STICK_MAX 228
 
-Ultimate::Ultimate() : ControllerMode() {}
+KazuyaUltimate::KazuyaUltimate() : ControllerMode() {}
 
-void Ultimate::UpdateDigitalOutputs(const InputState &inputs, OutputState &outputs) {
+void KazuyaUltimate::UpdateDigitalOutputs(const InputState &inputs, OutputState &outputs) {
     outputs.a = inputs.rt1;
     outputs.b = inputs.rf1;
     outputs.x = inputs.rf2;
-    outputs.y = inputs.rf6;
+    // outputs.y = inputs.rf6; // Disabled: Y (BTN_RF6) is now Mode (old)
     outputs.buttonL = inputs.rf7;
-    outputs.buttonR = inputs.rf3 || inputs.rf8;
+    outputs.buttonR = inputs.rf3;
     outputs.triggerLDigital = inputs.lf4;
-    outputs.triggerRDigital = inputs.rf5;
+    outputs.triggerRDigital = inputs.rf8; // Moved R Shield from R (BTN_RF5) to MS (BTN_RF8)
     outputs.start = inputs.mb1;
     outputs.select = inputs.mb3;
     outputs.home = inputs.mb2;
@@ -29,7 +29,7 @@ void Ultimate::UpdateDigitalOutputs(const InputState &inputs, OutputState &outpu
     }
 }
 
-void Ultimate::UpdateAnalogOutputs(const InputState &inputs, OutputState &outputs) {
+void KazuyaUltimate::UpdateAnalogOutputs(const InputState &inputs, OutputState &outputs) {
     // Coordinate calculations to make modifier handling simpler.
     UpdateDirections(
         inputs.lf3, // Left
@@ -46,7 +46,7 @@ void Ultimate::UpdateAnalogOutputs(const InputState &inputs, OutputState &output
         outputs
     );
 
-    bool shield_button_pressed = inputs.lf4 || inputs.rf5;
+    bool shield_button_pressed = inputs.lf4 || inputs.rf8;
 
     if (inputs.lt1) {
         // MX + Horizontal = 6625 = 53
@@ -236,6 +236,25 @@ void Ultimate::UpdateAnalogOutputs(const InputState &inputs, OutputState &output
         }
     }
 
+    // --- Enj0y Kazuya Smash Box Modifiers ---
+    // BTN_RF6 (Y position) = Mode (old): pulls Forward/Back into Down, or uncrouches Down to Neutral
+    if (inputs.rf6) {
+        if (directions.horizontal) {
+            outputs.leftStickX = ANALOG_STICK_NEUTRAL;
+            outputs.leftStickY = ANALOG_STICK_MIN;
+        } else if (directions.vertical && !directions.up) {
+            outputs.leftStickY = ANALOG_STICK_NEUTRAL;
+        }
+    }
+
+    // BTN_RF5 (R position) = Tilt 3: clean Down-Forward diagonal (~0.72 X, -0.72 Y) for EWGF plink
+    if (inputs.rf5) {
+        if (directions.horizontal) {
+            outputs.leftStickX = ANALOG_STICK_NEUTRAL + (directions.x * 72);
+            outputs.leftStickY = ANALOG_STICK_NEUTRAL - 72;
+        }
+    }
+
     // C-stick ASDI Slideoff angle overrides any other C-stick modifiers (such as
     // angled fsmash).
     if (directions.cx != 0 && directions.cy != 0) {
@@ -248,7 +267,7 @@ void Ultimate::UpdateAnalogOutputs(const InputState &inputs, OutputState &output
         outputs.triggerLAnalog = 140;
     }
 
-    if (inputs.rf5) {
+    if (inputs.rf8) {
         outputs.triggerRAnalog = 140;
     }
 
