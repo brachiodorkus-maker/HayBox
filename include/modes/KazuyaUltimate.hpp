@@ -12,3 +12,5 @@ class KazuyaUltimate : public ControllerMode {
     void UpdateDigitalOutputs(const InputState &inputs, OutputState &outputs);
     void UpdateAnalogOutputs(const InputState &inputs, OutputState &outputs);
 };
+
+#endif
