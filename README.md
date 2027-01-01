@@ -502,7 +502,7 @@ see the [tags on this repository](https://github.com/JonnyHaystack/HayBox/tags).
 
 See also the list of [contributors](https://github.com/JonnyHaystack/HayBox/contributors) who participated in this project.
 
-### Acknowledgments
+### Acknowledgments 
 
 * The B0XX team, for designing and creating an incredible controller
 * [@Crane1195](https://github.com/Crane1195) - for his DIYB0XX and GCCPCB projects, and for hours of answering my questions when I was first writing this
