@@ -7,7 +7,7 @@
 // clang-format off
 
 const Config default_config = {
-    .game_mode_configs_count = 7,
+    .game_mode_configs_count = 8,
     .game_mode_configs = {
     GameModeConfig {
             .mode_id = MODE_MELEE,
@@ -47,6 +47,20 @@ const Config default_config = {
             .button_remapping_count = 0,
             .activation_binding_count = 3,
             .activation_binding = { BTN_LT1, BTN_MB1, BTN_LF2 },
+        },
+        GameModeConfig{
+            .mode_id = MODE_CUSTOM,
+            .name = "Kazuya Ultimate",
+            .socd_pairs_count = 4,
+            .socd_pairs = {
+                SocdPair{ .button_dir1 = BTN_LF3, .button_dir2 = BTN_LF1, .socd_type = SOCD_2IP_NO_REAC }, // Left + Right (Last Input Priority)
+                SocdPair{ .button_dir1 = BTN_LF2, .button_dir2 = BTN_RF4, .socd_type = SOCD_2IP_NO_REAC }, // Down + Up (Last Input Priority)
+                SocdPair{ .button_dir1 = BTN_RT3, .button_dir2 = BTN_RT5, .socd_type = SOCD_2IP_NO_REAC }, // C-Left + C-Right
+                SocdPair{ .button_dir1 = BTN_RT2, .button_dir2 = BTN_RT4, .socd_type = SOCD_2IP_NO_REAC }, // C-Down + C-Up
+            },
+            .button_remapping_count = 0,
+            .activation_binding_count = 3,
+            .activation_binding = { BTN_MB1, BTN_LT1, BTN_RF4 }, // Start + Mod X + Up
         },
         GameModeConfig {
             .mode_id = MODE_FGC,
