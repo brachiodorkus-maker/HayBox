@@ -1,14 +1,14 @@
-#ifndef _MODES_KAZUYA_ULTIMATE_HPP
-#define _MODES_KAZUYA_ULTIMATE_HPP
+#ifndef _MODES_ULTIMATE_HPP
+#define _MODES_ULTIMATE_HPP
 
 #include "core/ControllerMode.hpp"
 #include "core/state.hpp"
 
-class KazuyaUltimate : public ControllerMode {
+class Ultimate : public ControllerMode {
   public:
-    KazuyaUltimate();
+    Ultimate();
 
-  protected:
+  private:
     void UpdateDigitalOutputs(const InputState &inputs, OutputState &outputs);
     void UpdateAnalogOutputs(const InputState &inputs, OutputState &outputs);
 };
