@@ -242,7 +242,7 @@ void KazuyaUltimate::UpdateAnalogOutputs(const InputState &inputs, OutputState &
         if (directions.horizontal) {
             outputs.leftStickX = ANALOG_STICK_NEUTRAL;
             outputs.leftStickY = ANALOG_STICK_MIN;
-        } else if (directions.vertical && !directions.up) {
+        } else if (directions.vertical && !directions.y == -1) {
             outputs.leftStickY = ANALOG_STICK_NEUTRAL;
         }
     }
