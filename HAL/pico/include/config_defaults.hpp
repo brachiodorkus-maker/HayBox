@@ -9,7 +9,7 @@
 const Config default_config = {
     .game_mode_configs_count = 8,
     .game_mode_configs = {
-    GameModeConfig {
+        GameModeConfig {
             .mode_id = MODE_MELEE,
             .socd_pairs_count = 4,
             .socd_pairs = {
@@ -22,7 +22,7 @@ const Config default_config = {
             .activation_binding_count = 3,
             .activation_binding = { BTN_LT1, BTN_MB1, BTN_LF4 },
         },
-       GameModeConfig {
+        GameModeConfig {
             .mode_id = MODE_PROJECT_M,
             .socd_pairs_count = 4,
             .socd_pairs = {
@@ -47,20 +47,6 @@ const Config default_config = {
             .button_remapping_count = 0,
             .activation_binding_count = 3,
             .activation_binding = { BTN_LT1, BTN_MB1, BTN_LF2 },
-        },
-        GameModeConfig{
-            .mode_id = MODE_CUSTOM,
-            .name = "Kazuya Ultimate",
-            .socd_pairs_count = 4,
-            .socd_pairs = {
-                SocdPair{ .button_dir1 = BTN_LF3, .button_dir2 = BTN_LF1, .socd_type = SOCD_2IP_NO_REAC }, // Left + Right (Last Input Priority)
-                SocdPair{ .button_dir1 = BTN_LF2, .button_dir2 = BTN_RF4, .socd_type = SOCD_2IP_NO_REAC }, // Down + Up (Last Input Priority)
-                SocdPair{ .button_dir1 = BTN_RT3, .button_dir2 = BTN_RT5, .socd_type = SOCD_2IP_NO_REAC }, // C-Left + C-Right
-                SocdPair{ .button_dir1 = BTN_RT2, .button_dir2 = BTN_RT4, .socd_type = SOCD_2IP_NO_REAC }, // C-Down + C-Up
-            },
-            .button_remapping_count = 0,
-            .activation_binding_count = 3,
-            .activation_binding = { BTN_MB1, BTN_LT1, BTN_RF4 }, // Start + Mod X + Up
         },
         GameModeConfig {
             .mode_id = MODE_FGC,
@@ -113,6 +99,20 @@ const Config default_config = {
             .activation_binding_count = 3,
             .activation_binding = { BTN_LT2, BTN_MB1, BTN_LF4 },
             .keyboard_mode_config = 1,
+        },
+        GameModeConfig {
+            .mode_id = MODE_CUSTOM,
+            .name = "Kazuya Ultimate",
+            .socd_pairs_count = 4,
+            .socd_pairs = {
+                SocdPair { .button_dir1 = BTN_LF3, .button_dir2 = BTN_LF1, .socd_type = SOCD_2IP_NO_REAC },
+                SocdPair { .button_dir1 = BTN_LF2, .button_dir2 = BTN_RF4, .socd_type = SOCD_2IP_NO_REAC },
+                SocdPair { .button_dir1 = BTN_RT3, .button_dir2 = BTN_RT5, .socd_type = SOCD_2IP_NO_REAC },
+                SocdPair { .button_dir1 = BTN_RT2, .button_dir2 = BTN_RT4, .socd_type = SOCD_2IP_NO_REAC },
+            },
+            .button_remapping_count = 0,
+            .activation_binding_count = 3,
+            .activation_binding = { BTN_MB1, BTN_LT1, BTN_RF4 },
         },
     },
     .communication_backend_configs_count = 8,
