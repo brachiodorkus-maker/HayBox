@@ -10,6 +10,7 @@
 #include "input/NunchukInput.hpp"
 #include "reboot.hpp"
 #include "stdlib.hpp"
+#include "modes/KazuyaUltimate.hpp"
 
 #include <config.pb.h>
 
