@@ -1,3 +1,4 @@
+#include "modes/KazuyaUltimate.hpp"
 #include "comms/backend_init.hpp"
 #include "config_defaults.hpp"
 #include "core/CommunicationBackend.hpp"
@@ -10,7 +11,6 @@
 #include "input/NunchukInput.hpp"
 #include "reboot.hpp"
 #include "stdlib.hpp"
-#include "modes/KazuyaUltimate.hpp"
 
 #include <config.pb.h>
 
